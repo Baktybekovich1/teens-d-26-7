@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Всемирная паутина (World Wide Web)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#08131f;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%,#00e5ff33,transparent 35%),
+radial-gradient(circle at 80% 30%,#6c63ff33,transparent 35%),
+radial-gradient(circle at 50% 90%,#00ffaa22,transparent 35%);
+z-index:-1;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.4);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+nav h1{
+color:#00e5ff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00e5ff;
+}
+
+header{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px;
+}
+
+.hero{
+max-width:900px;
+animation:fade 2s;
+}
+
+.hero h2{
+font-size:60px;
+margin-bottom:20px;
+color:#00e5ff;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.8;
+}
+
+.btn{
+margin-top:35px;
+display:inline-block;
+padding:15px 35px;
+background:#00e5ff;
+color:black;
+text-decoration:none;
+border-radius:40px;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px cyan;
+}
+
+section{
+padding:100px 10%;
+}
+
+.title{
+font-size:40px;
+margin-bottom:40px;
+text-align:center;
+color:#00e5ff;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.07);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:20px;
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px cyan;
+}
+
+.card h3{
+margin-bottom:15px;
+color:#00ffff;
+}
+
+.timeline{
+display:grid;
+gap:30px;
+}
+
+.time{
+padding:25px;
+border-left:5px solid cyan;
+background:#12253d;
+border-radius:10px;
+}
+
+.time h3{
+margin-bottom:10px;
+color:#00ffff;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:40px;
+}
+
+table th,table td{
+padding:18px;
+border:1px solid #00bfff;
+}
+
+table th{
+background:#00bfff;
+color:black;
+}
+
+.fact{
+background:#0d233d;
+padding:30px;
+border-radius:20px;
+margin:20px 0;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#06101b;
+margin-top:50px;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h1>WWW</h1>
+
+<ul>
+<li><a href="#about">Что такое?</a></li>
+<li><a href="#history">История</a></li>
+<li><a href="#work">Как работает</a></li>
+<li><a href="#tech">Технологии</a></li>
+<li><a href="#facts">Факты</a></li>
+</ul>
+
+</nav>
+
+<header>
+
+<div class="hero">
+
+<h2>Всемирная паутина</h2>
+
+<p>
+
+World Wide Web (WWW) — это система взаимосвязанных веб-страниц,
+которые доступны через Интернет при помощи браузеров.
+
+</p>
+
+<a href="#about" class="btn">
+Начать изучение
+</a>
+
+</div>
+
+</header>
+
+<section id="about">
+
+<h2 class="title">
+Что такое Всемирная паутина?
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Определение</h3>
+
+<p>
+
+Всемирная паутина (World Wide Web или WWW) —
+это огромная система документов,
+которые связаны гиперссылками.
+Просматривать их можно через браузер.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Интернет и WWW</h3>
+
+<p>
+
+Интернет — это мировая сеть компьютеров.
+
+WWW — это сервис Интернета,
+который позволяет открывать сайты.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Основные возможности</h3>
+
+<p>
+
+• просмотр сайтов
+
+• поиск информации
+
+• онлайн-обучение
+
+• общение
+
+• покупки
+
+• просмотр видео
+
+• облачные технологии
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section id="history">
+
+<h2 class="title">
+История Всемирной паутины
+</h2>
+
+<div class="timeline">
+
+<div class="time">
+<h3>1989 год</h3>
+<p>
+Британский учёный <b>Тим Бернерс-Ли</b>, работавший в CERN,
+предложил создать систему обмена документами,
+которая позже получила название World Wide Web.
+</p>
+</div>
+
+<div class="time">
+<h3>1990 год</h3>
+<p>
+Был создан первый веб-сервер, первый браузер
+и первый язык разметки HTML.
+Появился первый веб-сайт в истории.
+</p>
+</div>
+
+<div class="time">
+<h3>1991 год</h3>
+<p>
+Всемирная паутина стала доступна другим пользователям Интернета.
+Количество сайтов начало быстро увеличиваться.
+</p>
+</div>
+
+<div class="time">
+<h3>1993 год</h3>
+<p>
+Появился браузер Mosaic,
+благодаря которому Интернет стал популярным
+во всём мире.
+</p>
+</div>
+
+<div class="time">
+<h3>Сегодня</h3>
+<p>
+Во Всемирной паутине находятся миллиарды сайтов,
+а ежедневно их посещают миллиарды пользователей.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="work">
+
+<h2 class="title">
+Как работает Всемирная паутина?
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>1. Пользователь вводит адрес</h3>
+
+<p>
+Например:
+
+<b>https://example.com</b>
+
+Браузер получает запрос
+и начинает искать нужный сайт.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>2. DNS</h3>
+
+<p>
+DNS переводит понятное человеку имя сайта
+в IP-адрес сервера,
+на котором находится сайт.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>3. HTTP / HTTPS</h3>
+
+<p>
+Браузер отправляет запрос серверу
+по протоколу HTTP
+или защищённому HTTPS.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>4. Сервер</h3>
+
+<p>
+Сервер получает запрос,
+находит HTML-файл сайта
+и отправляет его браузеру.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>5. Браузер</h3>
+
+<p>
+Браузер читает HTML,
+CSS и JavaScript,
+после чего отображает красивую страницу.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>6. Пользователь</h3>
+
+<p>
+Пользователь получает готовый сайт,
+может переходить по ссылкам,
+искать информацию,
+смотреть видео и многое другое.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="tech">
+
+<h2 class="title">
+Основные технологии Всемирной паутины
+</h2>
+
+<table>
+
+<tr>
+
+<th>Технология</th>
+<th>Назначение</th>
+
+</tr>
+
+<tr>
+
+<td>HTML</td>
+
+<td>
+Создаёт структуру веб-страницы.
+</td>
+
+</tr>
+
+<tr>
+
+<td>CSS</td>
+
+<td>
+Оформляет сайт:
+цвета, шрифты,
+анимации и расположение элементов.
+</td>
+
+</tr>
+
+<tr>
+
+<td>JavaScript</td>
+
+<td>
+Добавляет интерактивность,
+кнопки,
+анимации,
+формы,
+игры и многое другое.
+</td>
+
+</tr>
+
+<tr>
+
+<td>HTTP</td>
+
+<td>
+Протокол передачи данных
+между браузером и сервером.
+</td>
+
+</tr>
+
+<tr>
+
+<td>HTTPS</td>
+
+<td>
+Безопасная версия HTTP
+с использованием шифрования.
+</td>
+
+</tr>
+
+<tr>
+
+<td>URL</td>
+
+<td>
+Адрес любой страницы
+во Всемирной паутине.
+</td>
+
+</tr>
+
+<tr>
+
+<td>DNS</td>
+
+<td>
+Преобразует название сайта
+в IP-адрес сервера.
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Популярные браузеры
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Google Chrome</h3>
+<p>
+Самый популярный браузер в мире,
+разработанный компанией Google.
+</p>
+</div>
+
+<div class="card">
+<h3>Microsoft Edge</h3>
+<p>
+Современный браузер Microsoft
+на основе Chromium.
+</p>
+</div>
+
+<div class="card">
+<h3>Mozilla Firefox</h3>
+<p>
+Бесплатный браузер
+с открытым исходным кодом.
+</p>
+</div>
+
+<div class="card">
+<h3>Safari</h3>
+<p>
+Стандартный браузер
+для устройств Apple.
+</p>
+</div>
+
+<div class="card">
+<h3>Opera</h3>
+<p>
+Браузер со встроенным VPN,
+блокировщиком рекламы
+и множеством дополнительных функций.
+</p>
+</div>
+
+</div>
+
+</section>
+<section id="facts">
+
+<h2 class="title">
+Поисковые системы
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Google</h3>
+<p>
+Самая популярная поисковая система в мире. Позволяет находить сайты, изображения, видео, карты и многое другое.
+</p>
+</div>
+
+<div class="card">
+<h3>Bing</h3>
+<p>
+Поисковая система компании Microsoft с удобным интерфейсом и встроенным искусственным интеллектом.
+</p>
+</div>
+
+<div class="card">
+<h3>Yahoo!</h3>
+<p>
+Одна из первых поисковых систем Интернета. Помимо поиска предоставляет новости, почту и другие сервисы.
+</p>
+</div>
+
+<div class="card">
+<h3>DuckDuckGo</h3>
+<p>
+Поисковая система, ориентированная на защиту конфиденциальности пользователей.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Интересные факты
+</h2>
+
+<div class="fact">
+<h3>🌐 Факт №1</h3>
+<p>Первый веб-сайт появился в 1991 году и до сих пор доступен в Интернете.</p>
+</div>
+
+<div class="fact">
+<h3>📈 Факт №2</h3>
+<p>Сегодня существует более миллиарда веб-сайтов.</p>
+</div>
+
+<div class="fact">
+<h3>💻 Факт №3</h3>
+<p>HTML является основой практически каждой веб-страницы.</p>
+</div>
+
+<div class="fact">
+<h3>🔒 Факт №4</h3>
+<p>HTTPS защищает данные пользователей с помощью шифрования.</p>
+</div>
+
+<div class="fact">
+<h3>📱 Факт №5</h3>
+<p>Большинство пользователей просматривают сайты со смартфонов.</p>
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">
+Значение Всемирной паутины
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📚 Образование</h3>
+<p>
+Благодаря WWW люди могут учиться дистанционно, читать книги, смотреть лекции и проходить онлайн-курсы.
+</p>
+</div>
+
+<div class="card">
+<h3>💼 Работа</h3>
+<p>
+Многие профессии позволяют работать удалённо через Интернет.
+</p>
+</div>
+
+<div class="card">
+<h3>💬 Общение</h3>
+<p>
+Социальные сети, электронная почта и мессенджеры сделали общение быстрым и удобным.
+</p>
+</div>
+
+<div class="card">
+<h3>🛒 Покупки</h3>
+<p>
+Интернет-магазины позволяют покупать товары из любой точки мира.
+</p>
+</div>
+
+<div class="card">
+<h3>🎬 Развлечения</h3>
+<p>
+Фильмы, музыка, игры и онлайн-трансляции доступны круглосуточно.
+</p>
+</div>
+
+<div class="card">
+<h3>🔬 Наука</h3>
+<p>
+Учёные могут быстро обмениваться результатами исследований и совместно работать над проектами.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+
+
+<form style="max-width:700px;margin:auto;display:flex;flex-direction:column;gap:20px;">
+
+
+
+
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<h2>Всемирная паутина (World Wide Web)</h2>
+
+<br>
+
+<p>
+Этот сайт создан как информационный проект по теме
+«Всемирная паутина».
+</p>
+
+<br>
+
+<p>
+HTML • CSS • 2026
+</p>
+
+</footer>
+
+<button id="topBtn">
+↑
+</button>
+
+<style>
+
+#topBtn{
+position:fixed;
+right:25px;
+bottom:25px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#00e5ff;
+font-size:25px;
+cursor:pointer;
+display:none;
+box-shadow:0 0 20px cyan;
+}
+
+input,textarea{
+font-size:16px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+</style>
+
+<script>
+
+const btn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>400){
+
+btn.style.display="block";
+
+}else{
+
+btn.style.display="none";
+
+}
+
+}
+
+btn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

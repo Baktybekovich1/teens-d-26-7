@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Кыргыз улуттук оюндары</title>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <button class="nav-btn active" data-nav="home" data-key="nav_home">БАШКЫ БЕТ</button>
+      <button class="nav-btn" data-nav="games" data-key="nav_games">ОЮНДАРЫ</button>
+      <button class="nav-btn" data-nav="legends" data-key="nav_legends">ЛЕГЕНДАЛАР</button>
+      <button class="nav-btn" data-nav="about" data-key="nav_about">БИЗ ЖӨНҮНДӨ</button>
+      
+      <!-- Переключатель языка -->
+      <div class="lang-switcher" id="langBtn">
+        <span id="flag">🇰🇬</span>
+        <span id="langText">KG</span>
+        <span style="font-size: 10px; color: #888;">▼</span>
+      </div>
+    </header>
+
+    <main class="hero">
+      <h1 data-key="hero_title">КЫРГЫЗ УЛУТТУК ОЮНДАРЫ<br>ЖАНА СПОРТТОРУ</h1>
+      <p data-key="hero_desc">ДЕМО ДЭЙ ДОЛБООРУ. БУЛ САЙТ КЫРГЫЗ ЭЛИНИН УЛУТТУК ОЮНДАРЫНА ЖАНА СПОРТТУК САЛТТАРЫНА АРНАЛГАН.</p>
+    </main>
+
+    <!-- Сетка карточек -->
+    <section class="grid">
+      <div class="card" data-card="kureshu">
+        <div>
+          <div class="card-title" data-key="card1_title">🤼 КЫРГЫЗ КҮРӨШҮ</div>
+          <div class="card-subtitle" data-key="card1_sub">ТАРЫХЫ ЖАНА ЭРЕЖЕЛЕРИ</div>
+        </div>
+        <div class="card-icon">🤼‍♂️</div>
+      </div>
+
+      <div class="card" data-card="kokboru">
+        <div>
+          <div class="card-title" data-key="card2_title">🏇 КӨК БӨРҮ</div>
+          <div class="card-subtitle" data-key="card2_sub">УЛАК ТАРТЫШ ЖАНА ЭРЕЖЕЛЕРИ</div>
+        </div>
+        <div class="card-icon">🏇</div>
+      </div>
+
+      <div class="card" data-card="saldaak">
+        <div>
+          <div class="card-title" data-key="card3_title">🏹 САЛДААК АТУУ</div>
+          <div class="card-subtitle" data-key="card3_sub">ТАРЫХЫ ЖАНА ТЕХНИКАСЫ</div>
+        </div>
+        <div class="card-icon">🏹</div>
+      </div>
+
+      <div class="card" data-card="korbool">
+        <div>
+          <div class="card-title" data-key="card4_title">🎲 ТОГУЗ КОРГООЛ</div>
+          <div class="card-subtitle" data-key="card4_sub">ОЮНДУН ЭРЕЖЕЛЕРИ</div>
+        </div>
+        <div class="card-icon">🧮</div>
+      </div>
+
+      <div class="card" data-card="burkut">
+        <div>
+          <div class="card-title" data-key="card5_title">🦅 БҮРКҮТ САЛУУ</div>
+          <div class="card-subtitle" data-key="card5_sub">ТАБЫШ ЖАНА ӨНӨРҮ</div>
+        </div>
+        <div class="card-icon">🦅</div>
+      </div>
+
+      <div class="card" data-card="kush">
+        <div>
+          <div class="card-title" data-key="card6_title">🏃 КУШ СУУСУН УЛУТТУК ОЮНДАРЫ</div>
+          <div class="card-subtitle" data-key="card6_sub">ТАРЫХЫ</div>
+        </div>
+        <div class="card-icon">🏃</div>
+      </div>
+    </section>
+
+    <div class="action-container">
+      <button class="main-btn" id="allProjectsBtn" data-key="main_btn">ДОЛБООРЛОРДУ КӨРҮҮ</button>
+    </div>
+  </div>
+
+  <!-- Окно для показа подробной информации/ответа -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <div class="modal-title" id="modalTitle">Заголовок</div>
+      <div class="modal-body" id="modalText">Текст описания появится здесь...</div>
+      <button class="close-btn" id="closeModal">Жабуу</button>
+    </div>
+  </div>
+
+  <script>
+    // База данных с подробной информацией (ответами)
+    const translations = {
+      kg: {
+        nav_home: "БАШКЫ БЕТ",
+        nav_games: "ОЮНДАРЫ",
+        nav_legends: "ЛЕГЕНДАЛАР",
+        nav_about: "БИЗ ЖӨНҮНДӨ",
+        hero_title: "КЫРГЫЗ УЛУТТУК ОЮНДАРЫ<br>ЖАНА СПОРТТОРУ",
+        hero_desc: "ДЕМО ДЭЙ ДОЛБООРУ. БУЛ САЙТ КЫРГЫЗ ЭЛИНИН УЛУТТУК ОЮНДАРЫНА ЖАНА СПОРТТУК САЛТТАРЫНА АРНАЛГАН.",
+        card1_title: "🤼 КЫРГЫЗ КҮРӨШҮ",
+        card1_sub: "ТАРЫХЫ ЖАНА ЭРЕЖЕЛЕРИ",
+        card2_title: "🏇 КӨК БӨРҮ",
+        card2_sub: "УЛАК ТАРТЫШ ЖАНА ЭРЕЖЕЛЕРИ",
+        card3_title: "🏹 САЛДААК АТУУ",
+        card3_sub: "ТАРЫХЫ ЖАНА ТЕХНИКАСЫ",
+        card4_title: "🎲 ТОГУЗ КОРГООЛ",
+        card4_sub: "ОЮНДУН ЭРЕЖЕЛЕРИ",
+        card5_title: "🦅 БҮРКҮТ САЛУУ",
+        card5_sub: "ТАБЫШ ЖАНА ӨНӨРҮ",
+        card6_title: "🏃 КУШ СУУСУН УЛУТТУК ОЮНДАРЫ",
+        card6_sub: "ТАРЫХЫ",
+        main_btn: "ДОЛБООРЛОРДУ КӨРҮҮ",
+        close_btn: "Жабуу",
+        
+        // Подробные ответы для модального окна
+        details: {
+          kureshu: {
+            title: "🤼 Кыргыз Күрөшү",
+            text: "<b>Тарыхы:</b> Кыргыз күрөшү — элибиздин эң байыркы спорт түрлөрүнүн бири. Анда балбандар күчүн, шамдагайлыгын жана чыдамкайлыгын сынайт.<br><br><b>Эрежелери:</b> Эки балбан тең бири-биринин курунан (белиндеги курдан) кармашып, бут менен аракет кылуу аркылуу атаандашын далысына жыгууга тийиш."
+          },
+          kokboru: {
+            title: "🏇 Көк Бөрү",
+            text: "<b>Улак тартыш:</b> Ат үстүндөгү эң популярдуу улуттук оюн.<br><br><b>Эрежелери:</b> Эки команда атайын аянтчада (атайын тайказанга) улакты ыргытуу үчүн күч сынашат. Оюн убактысы 20 мүнөттүк 3 таймдан турат."
+          },
+          saldaak: {
+            title: "🏹 Салдаак Атуу",
+            text: "<b>Өнөрү:</b> Ат үстүндө бара жатып же жөө атайын жаа менен бутага таамай тийгизүү өнөрү.<br><br><b>Тарыхы:</b> Байыркы көчмөн жоокерлердин негизги аскердик куралы болгон. Азыркы тапта спорттун атайын түрү катары бааланат."
+          },
+          korbool: {
+            title: "🎲 Тогуз Коргоол",
+            text: "<b>Көчмөндөрдүн шахматы:</b> Эсептөө жана логикалык ой жүгүртүүнү талап кылган байыркы интеллект оюну.<br><br><b>Эрежелери:</b> Оюн 9 үйдөн турат, ар бир үйдө 9дан коргоол болот. Максаты — атаандаш тараптан мүмкүн болушунча көп коргоол утуп алуу."
+          },
+          burkut: {
+            title: "🦅 Бүркүт Салуу",
+            text: "<b>Мүнүшкөрлүк:</b> Жапайы канаттууларды (бүркүт, шумкар) аңчылыкка үйрөтүү өнөрү.<br><br><b>Өзгөчөлүгү:</b> Мүнүшкөр менен бүркүттүн ортосунда терең ишеним жана байланыш түзүлөт."
+          },
+          kush: {
+            title: "🏃 Куш суусун улуттук оюндары",
+            text: "<b>Сүрөттөмө:</b> Түрдүү элдик кыймылдуу оюндар жана физикалык мелдештер жыйындысы.<br><br><b>Максаты:</b> Жаштардын ден соолугун чыңдоо, шамдагайлыкка жана ылдамдыкка тарбиялоо."
+          },
+          nav_home: {
+            title: "Башкы бет",
+            text: "Сиз башкы беттесиз! Бул жерден Кыргызстандын улуттук оюндары боюнча бардык маалыматтарды таба аласыз."
+          },
+          nav_games: {
+            title: "Оюндары",
+            text: "Кыргыз элинде 30дан ашык улуттук оюндар бар: Көк бөрү, Эр эңиш, Тогуз коргоол, Оодарыш, Кыз куумай ж.б."
+          },
+          nav_legends: {
+            title: "Легендалар",
+            text: "Кыргыз күрөшүнүн жана улуттук спортунун атактуу инсандары: Кожомкул балбан, Чоюшбек балбан жана заманбап дүйнөлүк чемпиондор."
+          },
+          nav_about: {
+            title: "Биз жөнүндө",
+            text: "Бул веб-сайт 'Demo Day' долбоору үчүн атайын жасалган. Максаты — Кыргыз улуттук маданиятын жана спортун санариптештирүү."
+          },
+          all_projects: {
+            title: "Бардык Долбоорлор",
+            text: "Биз улуттук спортту жайылтуу боюнча ондон ашык интерактивдүү веб-интерфейстерди жана тиркемелерди иштеп чыктык."
+          }
+        }
+      },
+      ru: {
+        nav_home: "ГЛАВНАЯ",
+        nav_games: "ИГРЫ",
+        nav_legends: "ЛЕГЕНДЫ",
+        nav_about: "О НАС",
+        hero_title: "КЫРГЫЗСКИЕ НАЦИОНАЛЬНЫЕ ИГРЫ<br>И ВИДЫ СПОРТА",
+        hero_desc: "ПРОЕКТ ДЕМО ДЕЙ. ЭТОТ САЙТ ПОСВЯЩЕН НАЦИОНАЛЬНЫМ ИГРАМ И СПОРТИВНЫМ ТРАДИЦИЯМ КЫРГЫЗСКОГО НАРОДА.",
+        card1_title: "🤼 КЫРГЫЗ КУРЕШ",
+        card1_sub: "ИСТОРИЯ И ПРАВИЛА",
+        card2_title: "🏇 КОК-БОРУ",
+        card2_sub: "УЛАК ТАРТЫШ И ПРАВИЛА",
+        card3_title: "🏹 СТРЕЛЬБА ИЗ ЛУКА",
+        card3_sub: "ИСТОРИЯ И ТЕХНИКА",
+        card4_title: "🎲 ТОГУЗ КОРГООЛ",
+        card4_sub: "ПРАВИЛА ИГРЫ",
+        card5_title: "🦅 ОХОТА С БЕРКУТОМ",
+        card5_sub: "ДОБЫЧА И ИСКУССТВО",
+        card6_title: "🏃 НАЦИОНАЛЬНЫЕ ИГРЫ",
+        card6_sub: "ИСТОРИЯ",
+        main_btn: "ПОСМОТРЕТЬ ПРОЕКТЫ",
+        close_btn: "Закрыть",
+        
+        // Подробные ответы для модального окна
+        details: {
+          kureshu: {
+            title: "🤼 Кыргыз Куреш",
+            text: "<b>История:</b> Борьба на поясах — один из древнейших видов спорта кыргызов, проверяющий силу и ловкость богатырей (баатыров).<br><br><b>Правила:</b> Борцы держат друг друга за пояса и пытаются бросить соперника на лопатки с использованием ног."
+          },
+          kokboru: {
+            title: "🏇 Кок-Бору",
+            text: "<b>Конноспортивная игра:</b> Самая популярная игра кочевников.<br><br><b>Правила:</b> Всадники соревнуются за тушу козла и должны забросить ее в 'тайказан' соперника. Игра состоит из 3 таймов по 20 минут."
+          },
+          saldaak: {
+            title: "🏹 Стрельба из лука",
+            text: "<b>Искусство:</b> Точная стрельба по мишеням из традиционного лука пешком или на скаку.<br><br><b>История:</b> Важнейшее боевое мастерство древних воинов-кочевников."
+          },
+          korbool: {
+            title: "🎲 Тогуз Коргоол",
+            text: "<b>Шахматы кочевников:</b> Интеллектуальная настольная игра, развивающая логическое мышление.<br><br><b>Правила:</b> В игре 9 лунок, в каждой по 9 шариков (коргоолов). Цель — захватить как можно больше шариков соперника."
+          },
+          burkut: {
+            title: "🦅 Охота с беркутом",
+            text: "<b>Искусство Салбуорун:</b> Обучение хищных птиц (беркутов, соколов) охоте на зверя.<br><br><b>Особенность:</b> Требует особых навыков и высокой духовной связи между беркутчи и птицей."
+          },
+          kush: {
+            title: "🏃 Национальные подвижные игры",
+            text: "<b>Описание:</b> Комплекс традиционных состязаний на физическую выносливость.<br><br><b>Цель:</b> Воспитание силы духа, скорости и ловкости у молодежи."
+          },
+          nav_home: {
+            title: "Главная страница",
+            text: "Вы находитесь на главной странице! Здесь собрана информация о культуре и спорте Кыргызстана."
+          },
+          nav_games: {
+            title: "Виды игр",
+            text: "Кыргызский народ имеет более 30 национальных игр: Кок-бору, Эр эниш, Тогуз коргоол, Оодарыш, Кыз куумай и др."
+          },
+          nav_legends: {
+            title: "Легендарные личности",
+            text: "Известные баатыры и спортсмены: Кожомкул баатыр, Чоюшбек и современные чемпионы мира."
+          },
+          nav_about: {
+            title: "О проекте",
+            text: "Этот сайт создан в рамках проекта 'Demo Day' с целью популяризации традиций и культуры."
+          },
+          all_projects: {
+            title: "Все проекты",
+            text: "Нами разработано множество интерактивных решений для демонстрации культурного наследия."
+          }
+        }
+      }
+    };
+
+    let currentLang = 'kg';
+
+    // Элементы модального окна
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const closeModal = document.getElementById('closeModal');
+
+    // Функция открытия всплывающего ответа
+    function showInfo(key) {
+      const data = translations[currentLang].details[key];
+      if (data) {
+        modalTitle.innerHTML = data.title;
+        modalText.innerHTML = data.text;
+        closeModal.textContent = translations[currentLang].close_btn;
+        modal.classList.add('active');
+      }
+    }
+
+    // Закрытие модалки
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    // Нажатие на карточки
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const cardKey = card.getAttribute('data-card');
+        showInfo(cardKey);
+      });
+    });
+
+    // Нажатие на меню навигации
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const navKey = 'nav_' + btn.getAttribute('data-nav');
+        showInfo(navKey);
+      });
+    });
+
+    // Нажатие на кнопку "Долбоорлорду көрүү"
+    document.getElementById('allProjectsBtn').addEventListener('click', () => {
+      showInfo('all_projects');
+    });
+
+    // Переключение языка
+    const langBtn = document.getElementById('langBtn');
+    const flagEl = document.getElementById('flag');
+    const langTextEl = document.getElementById('langText');
+
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'kg' ? 'ru' : 'kg';
+      
+      flagEl.textContent = currentLang === 'ru' ? '🇷🇺' : '🇰🇬';
+      langTextEl.textContent = currentLang === 'ru' ? 'RU' : 'KG';
+
+      // Обновляем тексты на кнопках и карточках
+      document.querySelectorAll('[data-key]').forEach(elem => {
+        const key = elem.getAttribute('data-key');
+        if (translations[currentLang][key]) {
+          elem.innerHTML = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+</body>
+</html>
